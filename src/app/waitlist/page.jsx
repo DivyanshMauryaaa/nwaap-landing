@@ -16,7 +16,7 @@ const supabase = createClient(
 //   id            uuid primary key default gen_random_uuid(),
 //   created_at    timestamptz default now(),
 //   email         text not null,
-//   app_type      text,
+//   brand_type    text,
 //   pain_points   text[],
 //   update_freq   text,
 //   stack         text[],
@@ -29,79 +29,79 @@ const QUESTIONS = [
   {
     id: "type",
     step: "01",
-    question: "What are you building?",
+    question: "What kind of brand are you building?",
     sub: "Help us understand what Nwaap will keep alive.",
     type: "single",
     options: [
-      { label: "AI-powered app", icon: "◈" },
-      { label: "Developer tool", icon: "◉" },
-      { label: "SaaS product", icon: "◐" },
-      { label: "Consumer app", icon: "◑" },
+      { label: "Clothing / fashion", icon: "👗" },
+      { label: "Food or drink", icon: "☕" },
+      { label: "Skincare / beauty", icon: "✨" },
+      { label: "Lifestyle / wellness", icon: "🌿" },
     ],
   },
   {
     id: "pain",
     step: "02",
-    question: "What's your biggest maintenance headache?",
-    sub: "The thing that wakes you up at 3am.",
+    question: "What's your biggest brand page headache?",
+    sub: "The thing you know you should fix but never get to.",
     type: "multi",
     options: [
-      { label: "New AI models dropping constantly", icon: "↯" },
-      { label: "APIs changing without warning", icon: "⟳" },
-      { label: "Landing page feeling stale", icon: "◌" },
-      { label: "Missing trends my users care about", icon: "◎" },
-      { label: "Feature advertising & copywriting", icon: "◈" },
+      { label: "Page looks the same for months", icon: "◌" },
+      { label: "Missing cultural moments my audience cares about", icon: "◎" },
+      { label: "Wrong product spotlit for the current trend", icon: "↯" },
+      { label: "Copy that doesn't feel current", icon: "◈" },
+      { label: "Losing visitors before they even scroll", icon: "⟳" },
     ],
   },
   {
     id: "update_freq",
     step: "03",
-    question: "How often do you update your landing page?",
+    question: "How often do you update your brand page?",
     sub: "Be honest. We won't judge.",
     type: "single",
     options: [
       { label: "When I remember to (months)", icon: "◔" },
-      { label: "Every few weeks", icon: "◑" },
-      { label: "I have a system for it", icon: "◕" },
-      { label: "What's a landing page update?", icon: "○" },
+      { label: "Around big seasonal moments", icon: "◑" },
+      { label: "I try to but it takes forever", icon: "◕" },
+      { label: "Honestly almost never", icon: "○" },
     ],
   },
   {
     id: "stack",
     step: "04",
-    question: "What's your setup?",
+    question: "Where does your brand page live?",
     sub: "So we can integrate Nwaap exactly where you work.",
     type: "multi",
     options: [
-      { label: "GitHub", icon: "◈" },
-      { label: "Vercel", icon: "◉" },
-      { label: "Next.js", icon: "◐" },
-      { label: "Cursor / AI editor", icon: "↯" },
+      { label: "Shopify", icon: "◈" },
+      { label: "Custom (GitHub + Vercel)", icon: "◉" },
+      { label: "Webflow", icon: "◐" },
+      { label: "Squarespace / Wix", icon: "◑" },
     ],
   },
   {
     id: "team",
     step: "05",
     question: "How big is your team?",
-    sub: "Nwaap is built for the ones doing it all.",
+    sub: "Nwaap is built for new brands doing it without an agency.",
     type: "single",
     options: [
       { label: "Just me", icon: "○" },
       { label: "2–3 people", icon: "◑" },
       { label: "Small team (4–10)", icon: "◕" },
-      { label: "Bigger", icon: "●" },
+      { label: "We have a design team already", icon: "●" },
     ],
   },
   {
     id: "value",
     step: "06",
     question: "What would make Nwaap an instant yes?",
-    sub: "The one thing we have to nail for you.",
+    sub: "The one thing we have to nail for your brand.",
     type: "single",
     options: [
-      { label: "Landing page that converts better automatically", icon: "◎" },
-      { label: "Never breaking when an API changes", icon: "◈" },
-      { label: "New model support without me doing anything", icon: "↯" },
+      { label: "More people staying on my page longer", icon: "◎" },
+      { label: "Always feeling on-trend without the effort", icon: "◈" },
+      { label: "The right product spotlit at the right moment", icon: "↯" },
       { label: "All of it, honestly", icon: "●" },
     ],
   },
@@ -128,41 +128,41 @@ const QUESTIONS = [
 ];
 
 const LEFT_COPY = [
-  { headline: <>Help us build<br />the right <em>thing.</em></>, sub: "Your answers shape what Nwaap becomes. This takes 90 seconds." },
-  { headline: <>Your pain is<br />our <em>roadmap.</em></>, sub: "The best products solve real, specific pain. Tell us yours." },
+  { headline: <>Help us build<br />the right <em>thing.</em></>, sub: "Your answers shape what Nwaap becomes for your brand. This takes 90 seconds." },
+  { headline: <>Your pain is<br />our <em>roadmap.</em></>, sub: "The best tools solve real brand problems. Tell us yours." },
   { headline: <>Honesty<br />helps us <em>ship faster.</em></>, sub: "We know maintaining a landing page is the first thing that slips." },
-  { headline: <>We meet you<br />where you <em>already work.</em></>, sub: "Nwaap should fit into your workflow, not replace it." },
-  { headline: <>Built for<br />the ones doing <em>it all.</em></>, sub: "Most of our early users are solo devs and tiny teams." },
-  { headline: <>We want to<br />genuinely <em>earn it.</em></>, sub: "Tell us the one thing Nwaap has to nail for you." },
+  { headline: <>We meet you<br />where your <em>brand already lives.</em></>, sub: "Nwaap plugs into wherever your brand page is built — no migration, no rebuild." },
+  { headline: <>Built for<br />the ones doing <em>it all.</em></>, sub: "Most of our early brands are solo founders with no design team." },
+  { headline: <>We want to<br />genuinely <em>earn it.</em></>, sub: "Tell us the one thing Nwaap has to nail for your brand." },
   { headline: <>You decide<br />what it's <em>worth.</em></>, sub: "Pricing built around real people, not made-up tiers." },
-  { headline: <>Almost<br /><em>there.</em></>, sub: "Early access, beta invites, and nothing spammy. Ever." },
+  { headline: <>Almost<br /><em>there.</em></>, sub: "Early access for new brands. Beta invites. Nothing spammy. Ever." },
 ];
 
 // ─── Map question IDs → Supabase column names ──────────────────────────────────
 const COLUMN_MAP = {
-  type:        "app_type",
-  pain:        "pain_points",
+  type: "brand_type",
+  pain: "pain_points",
   update_freq: "update_freq",
-  stack:       "stack",
-  team:        "team_size",
-  value:       "key_value",
-  pricing:     "pricing_tier",
+  stack: "stack",
+  team: "team_size",
+  value: "key_value",
+  pricing: "pricing_tier",
 };
 
 // Multi-select question IDs (stored as arrays)
 const MULTI_IDS = new Set(["pain", "stack"]);
 
 export default function WaitlistPage() {
-  const [current, setCurrent]       = useState(0);
-  const [answers, setAnswers]       = useState({});
-  const [otherText, setOtherText]   = useState({});
+  const [current, setCurrent] = useState(0);
+  const [answers, setAnswers] = useState({});
+  const [otherText, setOtherText] = useState({});
   const [otherActive, setOtherActive] = useState({});
-  const [email, setEmail]           = useState("");
-  const [done, setDone]             = useState(false);
+  const [email, setEmail] = useState("");
+  const [done, setDone] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
 
-  const q        = QUESTIONS[current];
+  const q = QUESTIONS[current];
   const progress = (current / QUESTIONS.length) * 100;
 
   // ── selection helpers ────────────────────────────────────────────────────────
@@ -207,14 +207,14 @@ export default function WaitlistPage() {
     }
   };
 
-  const isSelected    = (val) => (answers[q.id] || []).includes(val);
-  const cleanAnswer   = (a)   => a.startsWith("__other__") ? a.replace("__other__", "") : a;
+  const isSelected = (val) => (answers[q.id] || []).includes(val);
+  const cleanAnswer = (a) => a.startsWith("__other__") ? a.replace("__other__", "") : a;
   const displayAnswers = (id) => (answers[id] || []).map(cleanAnswer);
 
   const hasValidAnswer = () => {
     if (q.type === "email") return email.includes("@");
-    const sel     = answers[q.id] || [];
-    const hasReg  = sel.some((x) => !x.startsWith("__other__"));
+    const sel = answers[q.id] || [];
+    const hasReg = sel.some((x) => !x.startsWith("__other__"));
     const hasOther = otherActive[q.id] && (otherText[q.id] || "").trim().length > 0;
     return hasReg || hasOther;
   };
@@ -358,8 +358,8 @@ export default function WaitlistPage() {
             ) : (
               <>
                 <p className="left-step">Done</p>
-                <h2 className="left-headline">Your app<br />is about to feel <em>alive.</em></h2>
-                <p className="left-sub">We'll use your answers to build Nwaap around what actually matters to you.</p>
+                <h2 className="left-headline">Your brand<br />is about to feel <em>alive.</em></h2>
+                <p className="left-sub">We'll use your answers to build Nwaap around what actually matters for your brand.</p>
               </>
             )}
           </div>
@@ -446,8 +446,8 @@ export default function WaitlistPage() {
                   {submitting
                     ? "Saving..."
                     : current === QUESTIONS.length - 1
-                    ? "Join waitlist →"
-                    : "Continue →"}
+                      ? "Join waitlist →"
+                      : "Continue →"}
                 </button>
               </div>
             </div>

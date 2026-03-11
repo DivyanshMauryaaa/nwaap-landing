@@ -1,6 +1,6 @@
 "use client";
-import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
+import Link from 'next/link';
 
 export default function NwaapLanding() {
   const [email, setEmail] = useState("");
@@ -12,73 +12,73 @@ export default function NwaapLanding() {
   const sectionRefs = useRef({});
 
   const examples = [
-    { audience: "School kids", audienceIcon: "🧒", trend: "Stranger Things S5", trendIcon: "📺" },
-    { audience: "Developers", audienceIcon: "💻", trend: "Cursor AI launch", trendIcon: "⚡" },
-    { audience: "Designers", audienceIcon: "🎨", trend: "Figma Config 2025", trendIcon: "✦" },
-    { audience: "Gamers", audienceIcon: "🎮", trend: "Elden Ring DLC drop", trendIcon: "🔥" },
-    { audience: "Gen Z", audienceIcon: "✌️", trend: "Brat summer", trendIcon: "💚" },
+    { audience: "Clothing brand",    audienceIcon: "👗", trend: "Quiet Luxury",        trendIcon: "🤍" },
+    { audience: "Energy drink brand",audienceIcon: "⚡", trend: "FIFA World Cup",       trendIcon: "⚽" },
+    { audience: "Skincare brand",    audienceIcon: "✨", trend: "Clean girl aesthetic", trendIcon: "🌿" },
+    { audience: "Streetwear brand",  audienceIcon: "🧢", trend: "Supreme drop culture", trendIcon: "🔴" },
+    { audience: "Coffee brand",      audienceIcon: "☕", trend: "Brat summer",          trendIcon: "💚" },
   ];
 
   const mockConfigs = [
     {
-      panelBg: "linear-gradient(145deg,#1a0000 0%,#3d0000 60%,#150000 100%)",
-      navLogoColor: "#ff4444", navLinkColor: "rgba(255,80,80,0.4)",
-      hl: ["Enter the", "Upside Down"], hlColor: "#ff5555",
+      panelBg: "linear-gradient(145deg,#f5f0eb 0%,#e8ddd0 100%)",
+      navLogoColor: "#2c2c2c", navLinkColor: "rgba(44,44,44,0.35)",
+      hl: ["Less is","everything."], hlColor: "#1a1a18",
       hlFont: "'Cormorant Garamond',serif", hlStyle: "italic", hlWeight: 300,
-      sub: "Something strange is waiting.", subColor: "rgba(255,100,100,0.42)",
-      btnBg: "#8b0000", btnColor: "#ffaaaa", btnBorder: "#8b0000", btnLabel: "Explore →",
-      spotBg: "rgba(180,0,0,0.18)", spotBorder: "rgba(255,40,40,0.22)",
-      spotTag: "✦  Spotlit Feature", spotTitle: "Mystery Mode", spotSub: "Flickering since launch",
-      dots: [{ t: "12%", l: "8%", s: 7, c: "#ff0000", o: 0.5 }, { t: "68%", l: "82%", s: 5, c: "#cc0000", o: 0.35 }, { t: "42%", l: "88%", s: 9, c: "#ff2222", o: 0.25 }, { t: "80%", l: "22%", s: 4, c: "#ff4444", o: 0.45 }, { t: "28%", l: "72%", s: 6, c: "#990000", o: 0.3 }],
-      rightLines: ["Updated to", "deep crimson,", "flickering lights,", "Upside Down."],
+      sub: "Quiet. Considered. Yours.", subColor: "rgba(44,44,44,0.42)",
+      btnBg: "#1a1a18", btnColor: "#f5f0eb", btnBorder: "#1a1a18", btnLabel: "Explore collection →",
+      spotBg: "rgba(44,44,44,0.05)", spotBorder: "rgba(44,44,44,0.12)",
+      spotTag: "✦  Spotlit Product", spotTitle: "The Cashmere Edit", spotSub: "Hero spotlight · drives 3× retention",
+      dots: [{t:"10%",l:"85%",s:90,c:"#d4c5b0",o:0.3},{t:"65%",l:"80%",s:60,c:"#c4b49f",o:0.2},{t:"40%",l:"5%",s:40,c:"#d4c5b0",o:0.15}],
+      rightLines: ["Updated to", "muted linen palette,", "editorial silence —", "visitors stay longer."],
     },
     {
-      panelBg: "#0d1117",
-      navLogoColor: "#00ff41", navLinkColor: "rgba(0,255,65,0.3)",
-      hl: ["> Build with", "AI._"], hlColor: "#00ff41",
-      hlFont: "'SF Mono','Fira Code',monospace", hlStyle: "normal", hlWeight: 500,
-      sub: "// your workflow, supercharged", subColor: "rgba(0,255,65,0.35)",
-      btnBg: "transparent", btnColor: "#00ff41", btnBorder: "#00ff41", btnLabel: "$ ./start →",
-      spotBg: "rgba(0,255,65,0.04)", spotBorder: "rgba(0,255,65,0.14)",
-      spotTag: "⚡  Spotlit Feature", spotTitle: "AI Autocomplete", spotSub: "Hero placement · trending now",
-      dots: [{ t: "10%", l: "80%", s: 5, c: "#00ff41", o: 0.35 }, { t: "55%", l: "90%", s: 3, c: "#00cc33", o: 0.25 }, { t: "75%", l: "12%", s: 6, c: "#00ff41", o: 0.2 }, { t: "30%", l: "6%", s: 4, c: "#00ff41", o: 0.15 }],
-      rightLines: ["// updated to", "terminal green,", "monospace everything,", "AI spotlit in hero."],
+      panelBg: "linear-gradient(145deg,#0a0a0a 0%,#1a1a2e 100%)",
+      navLogoColor: "#00d4ff", navLinkColor: "rgba(0,212,255,0.35)",
+      hl: ["Feel the","surge."], hlColor: "#00d4ff",
+      hlFont: "'DM Sans',sans-serif", hlStyle: "normal", hlWeight: 800,
+      sub: "World Cup season. All in.", subColor: "rgba(0,212,255,0.45)",
+      btnBg: "#00d4ff", btnColor: "#0a0a0a", btnBorder: "#00d4ff", btnLabel: "Grab yours →",
+      spotBg: "rgba(0,212,255,0.06)", spotBorder: "rgba(0,212,255,0.18)",
+      spotTag: "⚡  Spotlit Product", spotTitle: "Match Day Pack", spotSub: "Trend-timed drop · attention peak",
+      dots: [{t:"15%",l:"80%",s:6,c:"#00d4ff",o:0.5},{t:"70%",l:"85%",s:4,c:"#0099cc",o:0.4},{t:"45%",l:"8%",s:8,c:"#00d4ff",o:0.3},{t:"85%",l:"30%",s:5,c:"#00d4ff",o:0.35}],
+      rightLines: ["Updated to", "electric blue,", "Match Day Pack\nspotlit in hero —", "timed to peak attention."],
     },
     {
-      panelBg: "#ffffff",
-      navLogoColor: "#7c3aed", navLinkColor: "rgba(100,60,200,0.35)",
-      hl: ["Design at the", "speed of thought."], hlColor: "#1a1a18",
-      hlFont: "'DM Sans',sans-serif", hlStyle: "normal", hlWeight: 700,
-      sub: "Built for Figma Config 2025.", subColor: "rgba(26,26,24,0.38)",
-      btnBg: "#7c3aed", btnColor: "#fff", btnBorder: "#7c3aed", btnLabel: "Start designing →",
-      spotBg: "rgba(124,58,237,0.06)", spotBorder: "rgba(124,58,237,0.18)",
-      spotTag: "✦  Spotlit Feature", spotTitle: "Component Library", spotSub: "Moved to hero · top-traffic feature",
-      dots: [{ t: "15%", l: "82%", s: 8, c: "#7c3aed", o: 0.1 }, { t: "70%", l: "78%", s: 12, c: "#a855f7", o: 0.07 }, { t: "45%", l: "5%", s: 6, c: "#7c3aed", o: 0.08 }],
-      rightLines: ["Updated to", "clean white grid,", "violet accents,", "Component Library,\nfront & centre."],
+      panelBg: "linear-gradient(145deg,#faf8f5 0%,#f0ece4 100%)",
+      navLogoColor: "#4a7c59", navLinkColor: "rgba(74,124,89,0.35)",
+      hl: ["Skin that","just works."], hlColor: "#2d4a35",
+      hlFont: "'Cormorant Garamond',serif", hlStyle: "normal", hlWeight: 400,
+      sub: "Clean ingredients. Nothing else.", subColor: "rgba(45,74,53,0.5)",
+      btnBg: "#4a7c59", btnColor: "#faf8f5", btnBorder: "#4a7c59", btnLabel: "Shop clean →",
+      spotBg: "rgba(74,124,89,0.06)", spotBorder: "rgba(74,124,89,0.15)",
+      spotTag: "✦  Spotlit Product", spotTitle: "The 3-Ingredient Serum", spotSub: "Trust-first hero · converts through belief",
+      dots: [{t:"12%",l:"82%",s:10,c:"#4a7c59",o:0.12},{t:"68%",l:"78%",s:16,c:"#6aab79",o:0.08},{t:"42%",l:"6%",s:8,c:"#4a7c59",o:0.1}],
+      rightLines: ["Updated to", "soft sage & cream,", "3-Ingredient Serum\nspotlit in hero —", "trust drives\nrepeat purchases."],
     },
     {
-      panelBg: "linear-gradient(145deg,#0a0806 0%,#1a1208 100%)",
-      navLogoColor: "#c87533", navLinkColor: "rgba(180,100,40,0.35)",
-      hl: ["Forged", "in Darkness"], hlColor: "#c87533",
-      hlFont: "'Cormorant Garamond',serif", hlStyle: "italic", hlWeight: 300,
-      sub: "The age of fire draws near.", subColor: "rgba(180,100,30,0.5)",
-      btnBg: "#6b3010", btnColor: "#f0d090", btnBorder: "#8b4513", btnLabel: "Begin quest →",
-      spotBg: "rgba(200,120,50,0.08)", spotBorder: "rgba(200,120,50,0.18)",
-      spotTag: "✦  Spotlit Feature", spotTitle: "Quest Mode", spotSub: "Ember palette · gothic type",
-      dots: [{ t: "20%", l: "8%", s: 5, c: "#ff6600", o: 0.5 }, { t: "60%", l: "84%", s: 4, c: "#d4790a", o: 0.4 }, { t: "78%", l: "18%", s: 7, c: "#cc4400", o: 0.35 }, { t: "35%", l: "90%", s: 3, c: "#ff8800", o: 0.45 }],
-      rightLines: ["Updated to", "ember gold,", "gothic serif,", "darkness as the aesthetic."],
+      panelBg: "#ff0000",
+      navLogoColor: "#fff", navLinkColor: "rgba(255,255,255,0.5)",
+      hl: ["Drop.", "Now."], hlColor: "#ffffff",
+      hlFont: "'DM Sans',sans-serif", hlStyle: "normal", hlWeight: 900,
+      sub: "Limited. Gone soon.", subColor: "rgba(255,255,255,0.6)",
+      btnBg: "#fff", btnColor: "#ff0000", btnBorder: "#fff", btnLabel: "Get it →",
+      spotBg: "rgba(255,255,255,0.1)", spotBorder: "rgba(255,255,255,0.25)",
+      spotTag: "🔴  Spotlit Drop", spotTitle: "Box Logo Tee", spotSub: "Scarcity copy · urgency = conversion",
+      dots: [{t:"8%",l:"75%",s:80,c:"#cc0000",o:0.25},{t:"70%",l:"82%",s:50,c:"#aa0000",o:0.2}],
+      rightLines: ["Updated to", "full red, bold white,", "Box Logo Tee\nspotlit urgency —", "scarcity converts."],
     },
     {
       panelBg: "#78e000",
       navLogoColor: "#000", navLinkColor: "rgba(0,0,0,0.35)",
-      hl: ["yeah", "i said it."], hlColor: "#000",
+      hl: ["your coffee,", "unhinged."], hlColor: "#000",
       hlFont: "'DM Sans',sans-serif", hlStyle: "normal", hlWeight: 800,
-      sub: "no cap. this is the moment.", subColor: "rgba(0,0,0,0.42)",
-      btnBg: "#000", btnColor: "#78e000", btnBorder: "#000", btnLabel: "ok →",
+      sub: "brat summer blend. obviously.", subColor: "rgba(0,0,0,0.42)",
+      btnBg: "#000", btnColor: "#78e000", btnBorder: "#000", btnLabel: "order chaos →",
       spotBg: "rgba(0,0,0,0.07)", spotBorder: "rgba(0,0,0,0.14)",
-      spotTag: "✦  Spotlit Feature", spotTitle: "Vibe Mode", spotSub: "Anti-grid · maximalist layout",
-      dots: [{ t: "8%", l: "78%", s: 20, c: "#000", o: 0.04 }, { t: "72%", l: "5%", s: 28, c: "#000", o: 0.03 }, { t: "48%", l: "88%", s: 12, c: "#000", o: 0.05 }],
-      rightLines: ["updated to", "lime green,", "heavy type,", "chaotic. on purpose."],
+      spotTag: "✦  Spotlit Product", spotTitle: "The Brat Blend", spotSub: "Culture-timed drop · viral attention",
+      dots: [{t:"8%",l:"78%",s:20,c:"#000",o:0.04},{t:"72%",l:"5%",s:28,c:"#000",o:0.03},{t:"48%",l:"88%",s:12,c:"#000",o:0.05}],
+      rightLines: ["Updated to", "lime green,", "heavy type,", "attention before\neverything else."],
     },
   ];
 
@@ -223,6 +223,16 @@ export default function NwaapLanding() {
         .t-dim { color: rgba(255,255,255,0.2); }
         .t-accent { color: #a8d8a8; }
 
+        .zero-section { padding: 120px 48px; background: #f5f3ef; }
+        .zero-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 72px; }
+        .zero-item { background: #fff; padding: 48px 40px; }
+        .zero-item:first-child { border-radius: 16px 0 0 16px; }
+        .zero-item:last-child { border-radius: 0 16px 16px 0; }
+        .zero-num { font-family: 'Cormorant Garamond', serif; font-size: 64px; font-weight: 300; font-style: italic; color: rgba(26,26,24,0.06); line-height: 1; margin-bottom: 24px; }
+        .zero-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: #1a1a18; margin-bottom: 12px; line-height: 1.25; }
+        .zero-desc { font-size: 13px; font-weight: 300; line-height: 1.75; color: rgba(26,26,24,0.48); }
+        .zero-badge { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(26,26,24,0.35); border: 1px solid rgba(26,26,24,0.1); border-radius: 100px; padding: 5px 12px; margin-bottom: 20px; }
+
         .footer { border-top: 1px solid rgba(26,26,24,0.08); padding: 32px 48px; display: flex; justify-content: space-between; align-items: center; }
         .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; letter-spacing: 0.04em; color: rgba(26,26,24,0.4); }
         .footer-note { font-size: 12px; font-weight: 300; color: rgba(26,26,24,0.3); letter-spacing: 0.02em; }
@@ -234,6 +244,9 @@ export default function NwaapLanding() {
           .nav { padding: 16px 24px; } .nav-links { display: none; }
           .hero { padding: 120px 24px 60px; } .section { padding: 80px 24px; }
           .features-grid { grid-template-columns: 1fr; }
+          .zero-grid { grid-template-columns: 1fr; }
+          .zero-item:first-child { border-radius: 16px 16px 0 0; }
+          .zero-item:last-child { border-radius: 0 0 16px 16px; }
           .feature-card { border-right: none; border-bottom: 1px solid rgba(26,26,24,0.08); }
           .waitlist-form { flex-direction: column; } .waitlist-input { width: 100%; }
           .footer { flex-direction: column; gap: 12px; text-align: center; }
@@ -248,20 +261,20 @@ export default function NwaapLanding() {
         <div className="nav-links">
           <a href="#how">How it works</a>
           <a href="#features">Features</a>
-          <a href="#waitlist">Pricing</a>
+          <a href="/waitlist">Pricing</a>
         </div>
-        <a href="#waitlist" className="nav-cta">Join Waitlist</a>
+        <a href="/waitlist" className="nav-cta">Get early access</a>
       </nav>
 
       <section className="hero" id="waitlist">
         <div className="hero-noise" />
         <div className="hero-orb" />
-        <p className="hero-label">Early Access — Nwaap</p>
+        <p className="hero-label">Early Access — Nwaap · Built for New Brands</p>
         <h1 className="hero-headline">
-          Your app, reshaped by <em>whatever the world wants right now.</em>
+          Your brand, reshaped by <em>whatever your audience is obsessed with right now.</em>
         </h1>
         <p className="hero-sub">
-          Tell Nwaap who your users are. It watches what they're obsessed with. Then it automatically transforms your entire app — themes, visuals, copy, integrations — to match. Every week. Without you touching a thing.
+          Tell Nwaap who your customers are. It watches what they're into. Then it transforms your brand page — visuals, copy, spotlight products — to match. Attention first. Retention second. Conversion follows.
         </p>
 
         {/* VISUAL TICKER */}
@@ -303,17 +316,17 @@ export default function NwaapLanding() {
               </div>
               <div className="vt-controls">
                 <button className="vt-ctrl-btn" onClick={() => { setExampleIndex((i) => (i - 1 + examples.length) % examples.length); setIsPaused(true); }} title="Previous">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </button>
                 <button className="vt-ctrl-btn vt-ctrl-play" onClick={() => setIsPaused((p) => !p)} title={isPaused ? "Play" : "Pause"}>
                   {isPaused ? (
-                    <svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor"><path d="M1 1.5l9 4.5-9 4.5V1.5z" /></svg>
+                    <svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor"><path d="M1 1.5l9 4.5-9 4.5V1.5z"/></svg>
                   ) : (
-                    <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><rect x="0" y="0" width="3.5" height="12" rx="1" /><rect x="6.5" y="0" width="3.5" height="12" rx="1" /></svg>
+                    <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><rect x="0" y="0" width="3.5" height="12" rx="1"/><rect x="6.5" y="0" width="3.5" height="12" rx="1"/></svg>
                   )}
                 </button>
                 <button className="vt-ctrl-btn" onClick={() => { setExampleIndex((i) => (i + 1) % examples.length); setIsPaused(true); }} title="Next">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </button>
               </div>
             </div>
@@ -350,25 +363,12 @@ export default function NwaapLanding() {
           })()}
         </div>
 
-        <div className="w-full flex justify-center gap-6">
-          <div className="">
-            <p className="text-xl">Keeps your product in mind</p>
-          </div>
-          <div className="">
-            <p className="text-xl">Works Faster</p>
-          </div>
-          <div className="">
-            <p className="text-xl">Optimized for SEO</p>
-          </div>
-        </div>
-
         {!submitted ? (
           <>
             <div className="waitlist-form">
               <input className="waitlist-input" type="email" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} onKeyDown={(e) => e.key === "Enter" && email && setSubmitted(true)} />
               <Link href='/waitlist'>
-                <button className="waitlist-btn" onClick={() => email && setSubmitted(true)}>Join Waitlist</button>
-
+              <button className="waitlist-btn" onClick={() => email && setSubmitted(true)}>Claim your spot →</button>
               </Link>
             </div>
             <p className="waitlist-count">2,400+ founders already waiting · Free · No credit card</p>
@@ -380,8 +380,8 @@ export default function NwaapLanding() {
 
       <div className="marquee-wrap">
         <div className="marquee-track">
-          {["Audience-aware themes", "Trending topic detection", "Auto visual refresh", "Copy that converts", "API sync", "GitHub PR workflow",
-            "Audience-aware themes", "Trending topic detection", "Auto visual refresh", "Copy that converts", "API sync", "GitHub PR workflow"
+          {["Attention that sticks", "Retention through relevance", "Trend-timed product spotlights", "Brand pages that feel alive", "Cultural moment detection", "Zero manual effort",
+            "Attention that sticks", "Retention through relevance", "Trend-timed product spotlights", "Brand pages that feel alive", "Cultural moment detection", "Zero manual effort"
           ].map((item, i) => (
             <span key={i} className="marquee-item">{item} <span className="marquee-dot">◦</span></span>
           ))}
@@ -390,15 +390,14 @@ export default function NwaapLanding() {
 
       <section className="section" id="about">
         <div ref={ref("problem")} data-id="problem" style={fadeIn("problem")}>
-          <p className="section-label">The problem with static apps</p>
-          <h2 className="text-4xl font-bold">
-            {/* Your users aren't generic. They're fans of things, followers of trends, part of cultural moments. When something blows up in their world — a show, a tool, a movement — it changes what feels exciting and relevant to them. */}
-            Your Users are fans of something, followers of Trends, parts of cultural movement. A new thing changes what's relevent & exciting to them.
+          <p className="section-label">The problem with static brand pages</p>
+          <h2 className="section-headline">
+            Attention is won in seconds. A static brand page <em>loses it before you even try.</em>
           </h2>
           <p className="section-body">
-            Your users aren't generic. They're fans of things, followers of trends, part of cultural moments. When something blows up in their world — a show, a tool, a movement — it changes what feels exciting and relevant to them.
+            Your customers live inside cultural moments — trends, aesthetics, drops, movements. When something blows up in their world, they expect the brands they love to reflect it. A page that looks the same every week feels like a brand that stopped caring.
             <br /><br />
-            A static app that looks the same every week feels invisible to them. Nwaap makes your app speak their current language — automatically reshaping the entire experience around whatever they're living in right now. For any audience. Any niche. Any trend.
+            Attention fades into retention when people feel seen. Retention compounds into conversion when that feeling stays consistent. Nwaap keeps your brand page locked onto what your audience is living in — automatically, every week, without you lifting a finger.
           </p>
         </div>
       </section>
@@ -409,30 +408,30 @@ export default function NwaapLanding() {
         <div ref={ref("features")} data-id="features" style={fadeIn("features")}>
           <p className="section-label">What Nwaap transforms</p>
           <h2 className="section-headline">
-            Not just copy. The entire<br /><em>experience, rebuilt for now. Conversion rates increase...</em>
+            Attention. Retention.<br /><em>Then conversion.</em>
           </h2>
         </div>
         <div ref={ref("grid")} data-id="grid" style={fadeIn("grid", 0.15)}>
           <div className="features-grid">
             <div className="feature-card">
               <p className="feature-num">01 —</p>
-              <h3 className="feature-title">Themes, visuals & copy reshaped around what your audience is living in</h3>
+              <h3 className="feature-title">Visuals & copy that make your audience stop scrolling and stay</h3>
               <p className="feature-desc">
-                Nwaap detects what's trending for your specific audience — not the whole internet, just your users. Then it transforms your app: color palette, visual style, animations, tone, and headlines all shift to match the cultural moment they're in. School kids obsessed with Stranger Things get a red, Upside Down experience. Developers excited about a new AI tool get a dark, code-native interface. It's your same app — redesigned for right now.
+                Nwaap detects what's trending for your specific audience — not the whole internet, just your customers. A clothing brand targeting Gen Z during brat summer gets lime green, heavy type, anti-corporate energy. A skincare brand during clean girl season gets soft sage, ingredient-led trust copy. The same brand. Completely different feeling. Matched to the exact moment your customer is living in — which is what turns attention into time-on-page.
               </p>
             </div>
             <div className="feature-card">
               <p className="feature-num">02 —</p>
-              <h3 className="feature-title">Integrations & APIs kept current — automatically, before anything breaks</h3>
+              <h3 className="feature-title">Trend-timed product spotlights that move the right thing to your hero</h3>
               <p className="feature-desc">
-                Every tool your app relies on changes constantly. Nwaap watches those changelogs, generates the updated code, and surfaces it as a ready-to-merge pull request. You approve in one click. Your app keeps working while your competitors scramble to catch up.
+                Retention isn't just aesthetic — it's showing people the right product at the right cultural moment. When a trend spikes for your audience, Nwaap doesn't just retheme your page. It surfaces the product in your catalog most aligned with that moment and moves it to your hero. Right product. Right moment. That's what converts browsers into buyers.
               </p>
             </div>
             <div className="feature-card">
               <p className="feature-num">03 —</p>
-              <h3 className="feature-title">Every change shipped via GitHub — no manual work, full control</h3>
+              <h3 className="feature-title">Every update delivered as a pull request — you stay in control, always</h3>
               <p className="feature-desc">
-                Every transformation Nwaap generates — visual, copy, or code — arrives in your GitHub as a reviewable pull request. You stay in complete control. Review it, tweak it, merge it. You spend minutes on what used to take days.
+                Every transformation Nwaap generates — visual refresh, copy rewrite, product spotlight — arrives in your GitHub as a reviewable pull request. You approve in one click. Your brand page updates. Your customers land on something that feels alive. You spent thirty seconds. They stayed three minutes longer.
               </p>
             </div>
           </div>
@@ -442,13 +441,13 @@ export default function NwaapLanding() {
       <div className="alive-section">
         <div ref={ref("alive")} data-id="alive" style={{ ...fadeIn("alive"), display: "flex", flexDirection: "column", alignItems: "center" }}>
           <h2 className="alive-headline">
-            Your app should feel like it was<br /><em>built for this exact moment.</em>
+            Attention without retention<br />is just <em>expensive traffic.</em>
           </h2>
           <p className="alive-sub">
-            Every audience has a cultural pulse. Nwaap finds it, tracks it, and reshapes your product around it — so every visitor lands on something that feels like it was made specifically for them, right now.
+            Brands that feel culturally alive keep people longer. People who stay longer trust more. People who trust more buy — and come back. Nwaap closes that loop automatically, for any brand, any audience, any moment.
           </p>
           <div className="alive-tags">
-            {["School kids", "Developers", "Designers", "Founders", "Gamers", "Finance users", "Fitness fans", "Gen Z", "Any niche. Any audience."].map((t) => (
+            {["Clothing brands", "Drink brands", "Skincare brands", "Streetwear", "Food brands", "Lifestyle brands", "Beauty brands", "Wellness brands", "Any new brand."].map((t) => (
               <span key={t} className="alive-tag">{t}</span>
             ))}
           </div>
@@ -459,16 +458,16 @@ export default function NwaapLanding() {
         <div ref={ref("how")} data-id="how" style={fadeIn("how")}>
           <p className="section-label">How it works</p>
           <h2 className="section-headline">
-            You define your audience.<br /><em>Nwaap handles everything else.</em>
+            You define your brand.<br /><em>Nwaap keeps it alive.</em>
           </h2>
         </div>
         <div ref={ref("steps")} data-id="steps" style={fadeIn("steps", 0.15)}>
           <div className="steps">
             {[
-              { title: "Connect your app", desc: "Link your GitHub repo and your live URL. Nwaap reads your codebase, your current design, and your existing copy. Setup takes under an hour. No agency, no consultant, no painful onboarding." },
-              { title: "Tell Nwaap who your users are", desc: "Define your audience once — school kids, developers, designers, gamers, whoever. This is the only thing Nwaap needs from you. Everything it does from here is filtered through that exact lens." },
-              { title: "Nwaap detects what they're obsessed with", desc: "It monitors cultural trends, launch events, social momentum, and audience signals — continuously, for your specific users. When something relevant breaks through, Nwaap doesn't wait for you to notice. It starts building." },
-              { title: "Your app transforms. You approve in one click.", desc: "Every update — visuals, themes, animations, copy, integrations — arrives as a reviewable pull request. You approve in seconds. Your users land on an experience that feels like it was designed specifically for them, at this exact moment in their world." },
+              { title: "Connect your brand page", desc: "Link your GitHub repo and your live URL. Nwaap reads your current design, copy, and product catalog. Setup takes under an hour. No agency, no designer, no painful onboarding." },
+              { title: "Tell Nwaap who your customers are", desc: "Define your audience once — Gen Z, streetwear fans, wellness seekers, whoever your brand is for. This is the only thing Nwaap needs from you. Everything it does from here is filtered through that exact lens." },
+              { title: "Nwaap detects what they're obsessed with this week", desc: "It monitors cultural trends, social momentum, aesthetic movements, and community signals — continuously, for your specific audience. When something relevant breaks through, Nwaap doesn't wait for you to notice. It starts building the update." },
+              { title: "Your brand page transforms. You approve in one click.", desc: "Every update — palette, copy, hero product spotlight — arrives as a reviewable pull request. You approve in seconds. Your customers land on a page that feels like it was made for this exact moment in their world. Attention captured. Retention earned. Conversion follows." },
             ].map((s, i) => (
               <div className="step" key={i}>
                 <span className="step-num">0{i + 1}</span>
@@ -484,20 +483,56 @@ export default function NwaapLanding() {
             <div className="terminal-bar">
               <span className="t-dot t-red" /><span className="t-dot t-yellow" /><span className="t-dot t-green" />
             </div>
-            <span className="t-line t-dim">$ nwaap watch --repo ./my-app --audience "school kids"</span>
+            <span className="t-line t-dim">$ nwaap watch --repo ./brand-site --audience "gen z clothing"</span>
             <span className="t-line t-dim">————————————————————————————————</span>
-            <span className="t-line"><span className="t-green-text">✓</span> Trend detected: "Stranger Things S5" +820% among your audience this week</span>
-            <span className="t-line t-accent">  → Generating deep red palette, Upside Down particle effects, Demogorgon motifs...</span>
-            <span className="t-line t-accent">  → Rewriting hero copy in fan-culture tone...</span>
-            <span className="t-line"><span className="t-green-text">✓</span> PR #31 ready: "Stranger Things theme drop" — awaiting your approval</span>
+            <span className="t-line"><span className="t-green-text">✓</span> Trend detected: "Quiet Luxury" +640% in your audience segment this week</span>
+            <span className="t-line t-accent">  → Switching to muted linen palette, editorial spacing, minimal copy...</span>
+            <span className="t-line t-accent">  → Spotlighting "The Cashmere Edit" in hero — highest relevance to trend...</span>
+            <span className="t-line"><span className="t-green-text">✓</span> PR #14 ready: "Quiet Luxury refresh" — awaiting your approval</span>
             <span className="t-line"> </span>
-            <span className="t-line t-dim">$ nwaap watch --repo ./my-app --audience "developers"</span>
+            <span className="t-line t-dim">$ nwaap watch --repo ./brand-site --audience "energy drink fans"</span>
             <span className="t-line t-dim">————————————————————————————————</span>
-            <span className="t-line"><span className="t-green-text">✓</span> Trend detected: "Cursor AI" dominating developer conversations globally</span>
-            <span className="t-line t-accent">  → Switching to dark IDE aesthetic, rewriting copy in workflow-native language...</span>
-            <span className="t-line"><span className="t-green-text">✓</span> PR #32 ready: "Dev-mode landing refresh" — awaiting your approval</span>
+            <span className="t-line"><span className="t-green-text">✓</span> Trend detected: FIFA World Cup peaking — your audience is all in</span>
+            <span className="t-line t-accent">  → Electric blue palette, athlete urgency copy, "Match Day Pack" to hero...</span>
+            <span className="t-line"><span className="t-green-text">✓</span> PR #15 ready: "World Cup drop" — awaiting your approval</span>
             <span className="t-line"> </span>
-            <span className="t-line t-dim">Your app speaks their language. Always.</span>
+            <span className="t-line t-dim">Attention captured. Retention earned. Conversion follows.</span>
+          </div>
+        </div>
+      </section>
+
+      <hr className="section-divider" />
+
+      <section className="zero-section">
+        <div ref={ref("zero")} data-id="zero" style={fadeIn("zero")}>
+          <p className="section-label">After setup</p>
+          <h2 className="section-headline">
+            One hour to configure.<br /><em>Zero hours after that. Ever.</em>
+          </h2>
+          <p className="section-body">
+            Most brand tools demand constant attention — new campaigns, manual refreshes, briefs to write, designers to brief, approvals to chase. Nwaap runs the entire cycle on its own. You set it up once. Then it watches, builds, and delivers — while you focus on everything else.
+          </p>
+        </div>
+        <div ref={ref("zerogrid")} data-id="zerogrid" style={fadeIn("zerogrid", 0.15)}>
+          <div className="zero-grid">
+            <div className="zero-item">
+              <p className="zero-badge">Week 1</p>
+              <p className="zero-num">01</p>
+              <h3 className="zero-title">You connect your brand page and define your audience</h3>
+              <p className="zero-desc">Link your repo, describe your customers. That's the full setup. One afternoon. No agency, no onboarding call, no 40-slide deck. Nwaap reads your current design, copy, and catalog — and it's ready.</p>
+            </div>
+            <div className="zero-item">
+              <p className="zero-badge">Every week after</p>
+              <p className="zero-num">02</p>
+              <h3 className="zero-title">Nwaap watches, detects, builds — without being asked</h3>
+              <p className="zero-desc">It monitors what your audience is into. When a trend spikes, it builds the update — palette, copy, product spotlight — automatically. No brief. No Slack message. No "can you just quickly update the hero?" at 11pm.</p>
+            </div>
+            <div className="zero-item">
+              <p className="zero-badge">One click</p>
+              <p className="zero-num">03</p>
+              <h3 className="zero-title">You approve. Your brand page goes live. Done.</h3>
+              <p className="zero-desc">Every update arrives as a pull request. You review it in thirty seconds, merge it, and your customers land on a page that feels like it was made for this exact moment. That's the only thing Nwaap ever asks of you.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -507,16 +542,16 @@ export default function NwaapLanding() {
       <div className="alive-section" style={{ padding: "120px 48px" }}>
         <div ref={ref("cta")} data-id="cta" style={{ ...fadeIn("cta"), display: "flex", flexDirection: "column", alignItems: "center" }}>
           <h2 className="alive-headline" style={{ fontSize: "clamp(44px,6vw,82px)" }}>
-            Your users are living in the moment.<br /><em>Your app should too.</em>
+            Your customers are living in the moment.<br /><em>Your brand should too.</em>
           </h2>
           <p style={{ color: "rgba(250,249,247,0.32)", fontSize: "14px", fontWeight: 300, marginTop: "20px", maxWidth: "420px", textAlign: "center", lineHeight: 1.7 }}>
-            Join the waitlist. Tell us your audience. Lock in founder pricing before we launch.
+            Join the waitlist. Tell us your brand. Lock in founder pricing before we launch.
           </p>
           {!submitted ? (
             <div className="waitlist-form" style={{ marginTop: "36px" }}>
               <input className="waitlist-input" type="email" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} style={{ background: "rgba(255,255,255,0.06)", color: "#faf9f7", borderColor: "rgba(255,255,255,0.15)" }} />
               <Link href='/waitlist'>
-                <button className="waitlist-btn" onClick={() => email && setSubmitted(true)} style={{ background: "#faf9f7", color: "#1a1a18" }}>Join Waitlist</button>
+              <button className="waitlist-btn" onClick={() => email && setSubmitted(true)} style={{ background: "#faf9f7", color: "#1a1a18" }}>Claim your spot →</button>
               </Link>
             </div>
           ) : (
@@ -528,7 +563,7 @@ export default function NwaapLanding() {
 
       <footer className="footer">
         <span className="footer-logo">Nwaap</span>
-        <span className="footer-note">© 2025 Nwaap. Your app, always in the moment.</span>
+        <span className="footer-note">© 2025 Nwaap. Your brand, always in the moment.</span>
       </footer>
     </>
   );
