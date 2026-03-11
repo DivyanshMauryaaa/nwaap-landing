@@ -1,6 +1,6 @@
 "use client";
+import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
-import Link from 'next/link';
 
 export default function NwaapLanding() {
   const [email, setEmail] = useState("");
@@ -12,73 +12,63 @@ export default function NwaapLanding() {
   const sectionRefs = useRef({});
 
   const examples = [
-    { audience: "Clothing brand",    audienceIcon: "👗", trend: "Quiet Luxury",        trendIcon: "🤍" },
-    { audience: "Energy drink brand",audienceIcon: "⚡", trend: "FIFA World Cup",       trendIcon: "⚽" },
-    { audience: "Skincare brand",    audienceIcon: "✨", trend: "Clean girl aesthetic", trendIcon: "🌿" },
-    { audience: "Streetwear brand",  audienceIcon: "🧢", trend: "Supreme drop culture", trendIcon: "🔴" },
-    { audience: "Coffee brand",      audienceIcon: "☕", trend: "Brat summer",          trendIcon: "💚" },
+    { audience: "Clothing brand", audienceIcon: "👗", trend: "Quiet Luxury", trendIcon: "🤍" },
+    { audience: "Energy drink brand", audienceIcon: "⚡", trend: "FIFA World Cup", trendIcon: "⚽" },
+    { audience: "Skincare brand", audienceIcon: "✨", trend: "Clean girl aesthetic", trendIcon: "🌿" },
+    { audience: "Streetwear brand", audienceIcon: "🧢", trend: "Supreme drop culture", trendIcon: "🔴" },
+    { audience: "Coffee brand", audienceIcon: "☕", trend: "Brat summer", trendIcon: "💚" },
   ];
 
   const mockConfigs = [
     {
-      panelBg: "linear-gradient(145deg,#f5f0eb 0%,#e8ddd0 100%)",
-      navLogoColor: "#2c2c2c", navLinkColor: "rgba(44,44,44,0.35)",
-      hl: ["Less is","everything."], hlColor: "#1a1a18",
-      hlFont: "'Cormorant Garamond',serif", hlStyle: "italic", hlWeight: 300,
-      sub: "Quiet. Considered. Yours.", subColor: "rgba(44,44,44,0.42)",
-      btnBg: "#1a1a18", btnColor: "#f5f0eb", btnBorder: "#1a1a18", btnLabel: "Explore collection →",
-      spotBg: "rgba(44,44,44,0.05)", spotBorder: "rgba(44,44,44,0.12)",
-      spotTag: "✦  Spotlit Product", spotTitle: "The Cashmere Edit", spotSub: "Hero spotlight · drives 3× retention",
-      dots: [{t:"10%",l:"85%",s:90,c:"#d4c5b0",o:0.3},{t:"65%",l:"80%",s:60,c:"#c4b49f",o:0.2},{t:"40%",l:"5%",s:40,c:"#d4c5b0",o:0.15}],
-      rightLines: ["Updated to", "muted linen palette,", "editorial silence —", "visitors stay longer."],
+      actions: [
+        "Detected trend: Quiet Luxury +640% this week",
+        "Updated hero background to muted linen palette",
+        "Switched typography to editorial light serif",
+        "Rewrote hero copy in minimal, considered tone",
+        "Spotlit 'The Cashmere Edit' in hero section",
+        "Removed high-contrast CTAs, softened to match aesthetic",
+      ],
     },
     {
-      panelBg: "linear-gradient(145deg,#0a0a0a 0%,#1a1a2e 100%)",
-      navLogoColor: "#00d4ff", navLinkColor: "rgba(0,212,255,0.35)",
-      hl: ["Feel the","surge."], hlColor: "#00d4ff",
-      hlFont: "'DM Sans',sans-serif", hlStyle: "normal", hlWeight: 800,
-      sub: "World Cup season. All in.", subColor: "rgba(0,212,255,0.45)",
-      btnBg: "#00d4ff", btnColor: "#0a0a0a", btnBorder: "#00d4ff", btnLabel: "Grab yours →",
-      spotBg: "rgba(0,212,255,0.06)", spotBorder: "rgba(0,212,255,0.18)",
-      spotTag: "⚡  Spotlit Product", spotTitle: "Match Day Pack", spotSub: "Trend-timed drop · attention peak",
-      dots: [{t:"15%",l:"80%",s:6,c:"#00d4ff",o:0.5},{t:"70%",l:"85%",s:4,c:"#0099cc",o:0.4},{t:"45%",l:"8%",s:8,c:"#00d4ff",o:0.3},{t:"85%",l:"30%",s:5,c:"#00d4ff",o:0.35}],
-      rightLines: ["Updated to", "electric blue,", "Match Day Pack\nspotlit in hero —", "timed to peak attention."],
+      actions: [
+        "Detected trend: FIFA World Cup peaking for audience",
+        "Updated hero background to electric deep navy",
+        "Switched headline font to bold, high-impact sans-serif",
+        "Rewrote copy with urgency and match-day energy",
+        "Spotlit 'Match Day Pack' in hero — trend-aligned drop",
+        "Added scarcity signal to CTA copy",
+      ],
     },
     {
-      panelBg: "linear-gradient(145deg,#faf8f5 0%,#f0ece4 100%)",
-      navLogoColor: "#4a7c59", navLinkColor: "rgba(74,124,89,0.35)",
-      hl: ["Skin that","just works."], hlColor: "#2d4a35",
-      hlFont: "'Cormorant Garamond',serif", hlStyle: "normal", hlWeight: 400,
-      sub: "Clean ingredients. Nothing else.", subColor: "rgba(45,74,53,0.5)",
-      btnBg: "#4a7c59", btnColor: "#faf8f5", btnBorder: "#4a7c59", btnLabel: "Shop clean →",
-      spotBg: "rgba(74,124,89,0.06)", spotBorder: "rgba(74,124,89,0.15)",
-      spotTag: "✦  Spotlit Product", spotTitle: "The 3-Ingredient Serum", spotSub: "Trust-first hero · converts through belief",
-      dots: [{t:"12%",l:"82%",s:10,c:"#4a7c59",o:0.12},{t:"68%",l:"78%",s:16,c:"#6aab79",o:0.08},{t:"42%",l:"6%",s:8,c:"#4a7c59",o:0.1}],
-      rightLines: ["Updated to", "soft sage & cream,", "3-Ingredient Serum\nspotlit in hero —", "trust drives\nrepeat purchases."],
+      actions: [
+        "Detected trend: Clean Girl Aesthetic surging",
+        "Updated background to soft sage and warm cream",
+        "Switched to trust-first, ingredient-led copy tone",
+        "Spotlit '3-Ingredient Serum' in hero section",
+        "Removed clutter — stripped page to essentials",
+        "Updated CTA to 'Shop clean →' for tone alignment",
+      ],
     },
     {
-      panelBg: "#ff0000",
-      navLogoColor: "#fff", navLinkColor: "rgba(255,255,255,0.5)",
-      hl: ["Drop.", "Now."], hlColor: "#ffffff",
-      hlFont: "'DM Sans',sans-serif", hlStyle: "normal", hlWeight: 900,
-      sub: "Limited. Gone soon.", subColor: "rgba(255,255,255,0.6)",
-      btnBg: "#fff", btnColor: "#ff0000", btnBorder: "#fff", btnLabel: "Get it →",
-      spotBg: "rgba(255,255,255,0.1)", spotBorder: "rgba(255,255,255,0.25)",
-      spotTag: "🔴  Spotlit Drop", spotTitle: "Box Logo Tee", spotSub: "Scarcity copy · urgency = conversion",
-      dots: [{t:"8%",l:"75%",s:80,c:"#cc0000",o:0.25},{t:"70%",l:"82%",s:50,c:"#aa0000",o:0.2}],
-      rightLines: ["Updated to", "full red, bold white,", "Box Logo Tee\nspotlit urgency —", "scarcity converts."],
+      actions: [
+        "Detected trend: Supreme Drop Culture spiking",
+        "Updated hero background to full red — maximum urgency",
+        "Switched to bold white heavy type throughout",
+        "Rewrote hero copy with scarcity and drop language",
+        "Spotlit 'Box Logo Tee' with limited-stock signal",
+        "Shortened CTA to 'Get it →' — frictionless urgency",
+      ],
     },
     {
-      panelBg: "#78e000",
-      navLogoColor: "#000", navLinkColor: "rgba(0,0,0,0.35)",
-      hl: ["your coffee,", "unhinged."], hlColor: "#000",
-      hlFont: "'DM Sans',sans-serif", hlStyle: "normal", hlWeight: 800,
-      sub: "brat summer blend. obviously.", subColor: "rgba(0,0,0,0.42)",
-      btnBg: "#000", btnColor: "#78e000", btnBorder: "#000", btnLabel: "order chaos →",
-      spotBg: "rgba(0,0,0,0.07)", spotBorder: "rgba(0,0,0,0.14)",
-      spotTag: "✦  Spotlit Product", spotTitle: "The Brat Blend", spotSub: "Culture-timed drop · viral attention",
-      dots: [{t:"8%",l:"78%",s:20,c:"#000",o:0.04},{t:"72%",l:"5%",s:28,c:"#000",o:0.03},{t:"48%",l:"88%",s:12,c:"#000",o:0.05}],
-      rightLines: ["Updated to", "lime green,", "heavy type,", "attention before\neverything else."],
+      actions: [
+        "Detected trend: Brat Summer dominating audience feeds",
+        "Updated hero background to lime green",
+        "Switched to heavy, chaotic anti-design typography",
+        "Rewrote copy in unfiltered, anti-corporate tone",
+        "Spotlit 'The Brat Blend' as culture-timed hero drop",
+        "Removed polish — rawness is the aesthetic",
+      ],
     },
   ];
 
@@ -163,11 +153,16 @@ export default function NwaapLanding() {
         .vt-ctrl-btn:hover { background: rgba(26,26,24,0.07); color: #1a1a18; border-color: rgba(26,26,24,0.28); }
         .vt-ctrl-play { background: #1a1a18; color: #faf9f7; border-color: #1a1a18; }
         .vt-ctrl-play:hover { background: rgba(26,26,24,0.8); color: #faf9f7; border-color: rgba(26,26,24,0.8); }
-        .vt-right { flex: 1; position: relative; overflow: hidden; }
-        .vt-text-panel { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 48px 52px; gap: 4px; animation: mockFade 0.45s ease; }
-        .vt-text-line { display: block; font-size: clamp(28px, 4vw, 52px); line-height: 1.15; letter-spacing: -0.02em; animation: lineUp 0.5s ease both; }
-        @keyframes lineUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-        .vt-particle { position: absolute; border-radius: 50%; pointer-events: none; }
+        .vt-right { flex: 1; position: relative; overflow: hidden; background: #faf9f7; }
+        .vt-todo-panel { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 36px 40px; gap: 0; animation: mockFade 0.45s ease; }
+        .vt-todo-header { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(26,26,24,0.28); margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid rgba(26,26,24,0.07); }
+        .vt-todo-item { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(26,26,24,0.05); animation: todoIn 0.4s ease both; }
+        .vt-todo-item:last-child { border-bottom: none; }
+        .vt-todo-check { width: 16px; height: 16px; border-radius: 4px; background: #1a1a18; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+        .vt-todo-check svg { display: block; }
+        .vt-todo-text { font-size: 12px; font-weight: 300; color: rgba(26,26,24,0.65); line-height: 1.5; }
+        .vt-todo-text strong { font-weight: 500; color: #1a1a18; }
+        @keyframes todoIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
         @keyframes mockFade { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
 
         .waitlist-form { display: flex; gap: 10px; margin-top: 36px; opacity: 0; animation: fadeUp 0.9s ease 0.75s forwards; }
@@ -316,47 +311,50 @@ export default function NwaapLanding() {
               </div>
               <div className="vt-controls">
                 <button className="vt-ctrl-btn" onClick={() => { setExampleIndex((i) => (i - 1 + examples.length) % examples.length); setIsPaused(true); }} title="Previous">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </button>
                 <button className="vt-ctrl-btn vt-ctrl-play" onClick={() => setIsPaused((p) => !p)} title={isPaused ? "Play" : "Pause"}>
                   {isPaused ? (
-                    <svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor"><path d="M1 1.5l9 4.5-9 4.5V1.5z"/></svg>
+                    <svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor"><path d="M1 1.5l9 4.5-9 4.5V1.5z" /></svg>
                   ) : (
-                    <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><rect x="0" y="0" width="3.5" height="12" rx="1"/><rect x="6.5" y="0" width="3.5" height="12" rx="1"/></svg>
+                    <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><rect x="0" y="0" width="3.5" height="12" rx="1" /><rect x="6.5" y="0" width="3.5" height="12" rx="1" /></svg>
                   )}
                 </button>
                 <button className="vt-ctrl-btn" onClick={() => { setExampleIndex((i) => (i + 1) % examples.length); setIsPaused(true); }} title="Next">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </button>
               </div>
             </div>
           </div>
 
-          {/* RIGHT — themed text panel */}
+          {/* RIGHT — todo list of completed actions */}
           {(() => {
             const mc = mockConfigs[exampleIndex];
             return (
-              <div className="vt-right" style={{ background: mc.panelBg }}>
-                {/* Ambient particles */}
-                {mc.dots.map((d, i) => (
-                  <div key={i} className="vt-particle" style={{ top: d.t, left: d.l, width: d.s, height: d.s, background: d.c, opacity: d.o }} />
-                ))}
-                <div className="vt-text-panel" key={exampleIndex}>
-                  {mc.rightLines.map((line, i) => (
-                    <span
-                      key={i}
-                      className="vt-text-line"
-                      style={{
-                        fontFamily: mc.hlFont,
-                        fontStyle: i === 0 ? "normal" : mc.hlStyle,
-                        fontWeight: mc.hlWeight,
-                        color: i === 0 ? mc.hlColor + "55" : mc.hlColor,
-                        animationDelay: `${i * 0.1}s`,
-                      }}
-                    >
-                      {line}
-                    </span>
-                  ))}
+              <div className="vt-right">
+                <div className="vt-todo-panel" key={exampleIndex}>
+                  <p className="vt-todo-header">Nwaap · changes applied</p>
+                  {mc.actions.map((action, i) => {
+                    const bold = action.match(/^(Detected trend:|Spotlit|Updated|Switched|Rewrote|Removed|Added|Shortened)/);
+                    const parts = bold ? action.split(/(^[^:—]+[:—]\s*)/) : null;
+                    return (
+                      <div key={i} className="vt-todo-item" style={{ animationDelay: `${i * 0.07}s` }}>
+                        <div className="vt-todo-check">
+                          <svg width="9" height="7" viewBox="0 0 9 7" fill="none">
+                            <path d="M1 3.5L3.5 6L8 1" stroke="#faf9f7" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </div>
+                        <span className="vt-todo-text">
+                          {action.includes(":") ? (
+                            <>
+                              <strong>{action.split(":")[0]}:</strong>
+                              {action.split(":").slice(1).join(":")}
+                            </>
+                          ) : action}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             );
@@ -368,7 +366,7 @@ export default function NwaapLanding() {
             <div className="waitlist-form">
               <input className="waitlist-input" type="email" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} onKeyDown={(e) => e.key === "Enter" && email && setSubmitted(true)} />
               <Link href='/waitlist'>
-              <button className="waitlist-btn" onClick={() => email && setSubmitted(true)}>Claim your spot →</button>
+                <button className="waitlist-btn" onClick={() => email && setSubmitted(true)}>Claim your spot →</button>
               </Link>
             </div>
             <p className="waitlist-count">2,400+ founders already waiting · Free · No credit card</p>
@@ -551,7 +549,7 @@ export default function NwaapLanding() {
             <div className="waitlist-form" style={{ marginTop: "36px" }}>
               <input className="waitlist-input" type="email" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} style={{ background: "rgba(255,255,255,0.06)", color: "#faf9f7", borderColor: "rgba(255,255,255,0.15)" }} />
               <Link href='/waitlist'>
-              <button className="waitlist-btn" onClick={() => email && setSubmitted(true)} style={{ background: "#faf9f7", color: "#1a1a18" }}>Claim your spot →</button>
+                <button className="waitlist-btn" onClick={() => email && setSubmitted(true)} style={{ background: "#faf9f7", color: "#1a1a18" }}>Claim your spot →</button>
               </Link>
             </div>
           ) : (
