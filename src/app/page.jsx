@@ -1,6 +1,6 @@
 "use client";
-import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
+import Link from 'next/link';
 
 export default function NwaapLanding() {
   const [email, setEmail] = useState("");
@@ -228,6 +228,30 @@ export default function NwaapLanding() {
         .zero-desc { font-size: 13px; font-weight: 300; line-height: 1.75; color: rgba(26,26,24,0.48); }
         .zero-badge { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(26,26,24,0.35); border: 1px solid rgba(26,26,24,0.1); border-radius: 100px; padding: 5px 12px; margin-bottom: 20px; }
 
+        .intel-section { padding: 140px 48px; background: #1a1a18; }
+        .intel-section .section-label { color: rgba(250,249,247,0.3); }
+        .intel-section .section-headline { color: #faf9f7; max-width: 640px; }
+        .intel-section .section-headline em { color: rgba(250,249,247,0.28); }
+        .intel-section .section-body { color: rgba(250,249,247,0.45); max-width: 520px; }
+        .intel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 80px; }
+        .intel-card { background: rgba(250,249,247,0.04); border: 1px solid rgba(250,249,247,0.07); border-radius: 0; padding: 52px 48px; position: relative; overflow: hidden; transition: background 0.3s; }
+        .intel-card:first-child { border-radius: 16px 0 0 16px; }
+        .intel-card:last-child { border-radius: 0 16px 16px 0; }
+        .intel-card:hover { background: rgba(250,249,247,0.07); }
+        .intel-card-num { font-family: 'Cormorant Garamond', serif; font-size: 11px; font-style: italic; color: rgba(250,249,247,0.2); letter-spacing: 0.12em; margin-bottom: 28px; }
+        .intel-card-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: #faf9f7; line-height: 1.2; margin-bottom: 20px; letter-spacing: -0.01em; }
+        .intel-card-body { font-size: 13px; font-weight: 300; line-height: 1.8; color: rgba(250,249,247,0.42); margin-bottom: 32px; }
+        .intel-example { background: rgba(250,249,247,0.05); border: 1px solid rgba(250,249,247,0.08); border-radius: 10px; padding: 16px 20px; }
+        .intel-example-label { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(250,249,247,0.25); margin-bottom: 8px; }
+        .intel-example-text { font-size: 12px; font-weight: 300; line-height: 1.7; color: rgba(250,249,247,0.5); font-style: italic; }
+        .intel-brand-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 2px; }
+        .intel-brand-card { background: rgba(250,249,247,0.03); border: 1px solid rgba(250,249,247,0.06); border-radius: 10px; padding: 24px 28px; margin-top: 48px; }
+        .intel-brand-card:first-child { border-radius: 10px 0 0 10px; margin-right: 0; }
+        .intel-brand-card:last-child { border-radius: 0 10px 10px 0; }
+        .intel-brand-label { font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,249,247,0.22); margin-bottom: 10px; }
+        .intel-brand-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: rgba(250,249,247,0.75); margin-bottom: 8px; }
+        .intel-brand-desc { font-size: 12px; font-weight: 300; line-height: 1.65; color: rgba(250,249,247,0.35); }
+
         .footer { border-top: 1px solid rgba(26,26,24,0.08); padding: 32px 48px; display: flex; justify-content: space-between; align-items: center; }
         .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; letter-spacing: 0.04em; color: rgba(26,26,24,0.4); }
         .footer-note { font-size: 12px; font-weight: 300; color: rgba(26,26,24,0.3); letter-spacing: 0.02em; }
@@ -238,6 +262,10 @@ export default function NwaapLanding() {
         @media (max-width: 768px) {
           .nav { padding: 16px 24px; } .nav-links { display: none; }
           .hero { padding: 120px 24px 60px; } .section { padding: 80px 24px; }
+          .intel-grid { grid-template-columns: 1fr; }
+          .intel-card:first-child { border-radius: 16px 16px 0 0; }
+          .intel-card:last-child { border-radius: 0 0 16px 16px; }
+          .intel-brand-row { grid-template-columns: 1fr; }
           .features-grid { grid-template-columns: 1fr; }
           .zero-grid { grid-template-columns: 1fr; }
           .zero-item:first-child { border-radius: 16px 16px 0 0; }
@@ -256,9 +284,9 @@ export default function NwaapLanding() {
         <div className="nav-links">
           <a href="#how">How it works</a>
           <a href="#features">Features</a>
-          <a href="/waitlist">Pricing</a>
+          <a href="#waitlist">Pricing</a>
         </div>
-        <a href="/waitlist" className="nav-cta">Get early access</a>
+        <a href="#waitlist" className="nav-cta">Get early access</a>
       </nav>
 
       <section className="hero" id="waitlist">
@@ -365,9 +393,7 @@ export default function NwaapLanding() {
           <>
             <div className="waitlist-form">
               <input className="waitlist-input" type="email" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} onKeyDown={(e) => e.key === "Enter" && email && setSubmitted(true)} />
-              <Link href='/waitlist'>
-                <button className="waitlist-btn" onClick={() => email && setSubmitted(true)}>Claim your spot →</button>
-              </Link>
+              <Link href="/waitlist"><button className="waitlist-btn">Join waitlist →</button></Link>
             </div>
             <p className="waitlist-count">2,400+ founders already waiting · Free · No credit card</p>
           </>
@@ -397,6 +423,86 @@ export default function NwaapLanding() {
             <br /><br />
             Attention fades into retention when people feel seen. Retention compounds into conversion when that feeling stays consistent. Nwaap keeps your brand page locked onto what your audience is living in — automatically, every week, without you lifting a finger.
           </p>
+        </div>
+      </section>
+
+      <section className="intel-section">
+        <div ref={ref("intel")} data-id="intel" style={fadeIn("intel")}>
+          <p className="section-label">How Nwaap actually knows</p>
+          <h2 className="section-headline">
+            Not just trend-following.<br /><em>Audience intelligence.</em>
+          </h2>
+          <p className="section-body">
+            The question every founder asks: how does it know what will actually convert — not just what looks on-trend? The answer is that Nwaap doesn't start with trends. It starts with your specific audience, then maps trends onto them.
+          </p>
+        </div>
+
+        <div ref={ref("intelgrid")} data-id="intelgrid" style={fadeIn("intelgrid", 0.15)}>
+          <div className="intel-grid">
+
+            {/* Signal 1 — Audience sampling */}
+            <div className="intel-card">
+              <p className="intel-card-num">Signal 01 —</p>
+              <h3 className="intel-card-title">You describe your audience. Nwaap figures out who they really are.</h3>
+              <p className="intel-card-body">
+                Give Nwaap a sample — an Instagram page, a Reddit community, a short description. Its ML compares that sample against personality and behavioral data across thousands of consumer profiles to build a precise model of your audience: what they respond to, what they ignore, what makes them trust a brand versus scroll past it.
+              </p>
+              <div className="intel-example">
+                <p className="intel-example-label">Example input</p>
+                <p className="intel-example-text">"My audience looks like this Instagram page..." or "These are the kind of people who buy from me..." — Nwaap handles the rest.</p>
+              </div>
+            </div>
+
+            {/* Signal 2 — Community signals */}
+            <div className="intel-card">
+              <p className="intel-card-num">Signal 02 —</p>
+              <h3 className="intel-card-title">It monitors the communities your customers actually live in.</h3>
+              <p className="intel-card-body">
+                Nwaap connects to the communities your audience is active in — subreddits, forums, social threads — and watches what's gaining traction in real time. Not generic internet trends. The specific conversations, aesthetics, and signals your customers are already responding to this week. That's what gets applied to your page.
+              </p>
+              <div className="intel-example">
+                <p className="intel-example-label">Example</p>
+                <p className="intel-example-text">Your buyers are active in r/streetwear. A colorway drops and dominates the thread. Nwaap detects the spike and builds the update before you even see the post.</p>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Brand-aware changes row */}
+          <div style={{ marginTop: 2 }}>
+            <div className="intel-grid" style={{ marginTop: 0 }}>
+              <div className="intel-card" style={{ borderRadius: "0 0 0 16px", borderTop: "none" }}>
+                <p className="intel-card-num">Brand-aware —</p>
+                <h3 className="intel-card-title">Changes are calibrated to what your brand type actually needs.</h3>
+                <p className="intel-card-body">
+                  Nwaap doesn't apply the same logic to every brand. A consumer lifestyle brand gets full aesthetic transformation — palette, typography, animations, copy tone. A product built for professionals gets something different: keyword repositioning, feature spotlighting, trust-signal copy — because for that audience, value converts more than vibes. The system reads your brand's standards first, then decides how far to go.
+                </p>
+                <div className="intel-brand-row">
+                  <div className="intel-brand-card">
+                    <p className="intel-brand-label">Consumer brand</p>
+                    <p className="intel-brand-title">Full aesthetic shift</p>
+                    <p className="intel-brand-desc">Palette, typography, animations, copy tone — everything transforms to match the cultural moment.</p>
+                  </div>
+                  <div className="intel-brand-card" style={{ borderRadius: "0 10px 10px 0", borderLeft: "none" }}>
+                    <p className="intel-brand-label">B2B / professional product</p>
+                    <p className="intel-brand-title">Keyword & copy shift</p>
+                    <p className="intel-brand-desc">Right keywords in the right positions, key feature spotlit in hero — relevance without sacrificing trust.</p>
+                  </div>
+                </div>
+              </div>
+              <div className="intel-card" style={{ borderRadius: "0 0 16px 0", borderTop: "none", borderLeft: "none" }}>
+                <p className="intel-card-num">ML + AI —</p>
+                <h3 className="intel-card-title">Advanced ML reasoning — not just prompting an AI and hoping.</h3>
+                <p className="intel-card-body">
+                  Nwaap doesn't dump everything into a language model and ask it to redesign your page. It uses ML to analyze audience behavior, map trend signals, and reason about what changes are likely to perform — then uses AI capabilities to execute those specific changes precisely. The intelligence and the execution are separate layers. That's what makes it reliable, not just creative.
+                </p>
+                <div className="intel-example" style={{ marginTop: 24 }}>
+                  <p className="intel-example-label">The difference</p>
+                  <p className="intel-example-text">Most AI tools guess. Nwaap infers — from your audience's actual behavioral signals — then acts on what it knows.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -535,8 +641,6 @@ export default function NwaapLanding() {
         </div>
       </section>
 
-      <hr className="section-divider" />
-
       <div className="alive-section" style={{ padding: "120px 48px" }}>
         <div ref={ref("cta")} data-id="cta" style={{ ...fadeIn("cta"), display: "flex", flexDirection: "column", alignItems: "center" }}>
           <h2 className="alive-headline" style={{ fontSize: "clamp(44px,6vw,82px)" }}>
@@ -548,9 +652,7 @@ export default function NwaapLanding() {
           {!submitted ? (
             <div className="waitlist-form" style={{ marginTop: "36px" }}>
               <input className="waitlist-input" type="email" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} style={{ background: "rgba(255,255,255,0.06)", color: "#faf9f7", borderColor: "rgba(255,255,255,0.15)" }} />
-              <Link href='/waitlist'>
-                <button className="waitlist-btn" onClick={() => email && setSubmitted(true)} style={{ background: "#faf9f7", color: "#1a1a18" }}>Claim your spot →</button>
-              </Link>
+              <Link href="/waitlist"><button className="waitlist-btn" style={{ background: "#faf9f7", color: "#1a1a18" }}>Join waitlist →</button></Link>
             </div>
           ) : (
             <p style={{ color: "rgba(250,249,247,0.5)", marginTop: "48px", fontSize: "14px" }}>You're in. You'll hear from us before anyone else does.</p>
